@@ -1,4 +1,4 @@
-name: Generate Snake
+name: Generate profile SVGs
 
 on:
   schedule:
@@ -15,6 +15,24 @@ jobs:
       contents: write
 
     steps:
+      - name: Generate stats card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&icon_color=EFAD12&hide_border=true&bg_color=17181C&title_color=EFAD12&text_color=C9CCD1
+          path: dist/stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Generate top languages card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&hide_border=true&bg_color=17181C&title_color=EFAD12&text_color=C9CCD1
+          path: dist/top-langs.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
       - name: Generate snake SVG
         uses: Platane/snk@v3
         id: snake
