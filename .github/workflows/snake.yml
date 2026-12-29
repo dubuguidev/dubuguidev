@@ -1,4 +1,4 @@
-name: Generate profile SVGs
+name: Generate contribution snake
 
 on:
   schedule:
@@ -15,31 +15,14 @@ jobs:
       contents: write
 
     steps:
-      - name: Generate stats card
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&icon_color=EFAD12&hide_border=true&bg_color=17181C&title_color=EFAD12&text_color=C9CCD1
-          path: dist/stats.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-          fail_on_error: true
-
-      - name: Generate top languages card
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: top-langs
-          options: username=${{ github.repository_owner }}&layout=compact&hide_border=true&bg_color=17181C&title_color=EFAD12&text_color=C9CCD1
-          path: dist/top-langs.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-          fail_on_error: true
-
       - name: Generate snake SVG
         uses: Platane/snk@v3
         id: snake
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-snake-dark.svg?palette=github-dark&color_snake=#EFAD12
+            dist/github-snake-dark.svg?color_snake=#EFAD12&color_dots=#17181C,#4A3A12,#7D5E12,#B5850F,#EFAD12
+            dist/github-snake.svg?color_snake=#16171A&color_dots=#EEEBE3,#F4DDA3,#E8BE55,#C4900F,#96690A
 
       - name: Push to output branch
         uses: crazy-max/ghaction-github-pages@v4
